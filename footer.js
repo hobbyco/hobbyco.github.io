@@ -2,15 +2,12 @@
  * 공통 푸터 컴포넌트 (footer.js)
  * fetch 통신 없이 순수 JS로 주입하므로 로컬 오프라인/Live Server/GitHub Pages 모두 호환됩니다.
  */
-function renderFooter() {
-    // 1. 현재 접속 경로가 루트인지 하위 폴더인지 판별하여 상대 경로 접두사 설정
-    const isRoot = window.location.pathname.endsWith('/index.html') || 
-                   window.location.pathname.endsWith('/') || 
-                   !window.location.pathname.includes('/');
-    const basePath = isRoot ? './' : '../';
+// 페이지의 깊이와 관계없이 footer.js가 있는 디렉터리를 기준으로 연결합니다.
+const footerBaseURL = new URL('./', document.currentScript.src).href;
 
+function renderFooter() {
     const footerHTML = `
-    <footer class="text-center py-10 mt-20 border-t border-gray-200 bg-white w-full">
+    <footer style="font-family: 'Noto Sans KR', sans-serif" class="text-center py-10 mt-20 border-t border-gray-200 bg-white w-full">
         <!-- 1. SNS & 블로그 아이콘 영역 -->
         <div class="flex justify-center items-center gap-6 mb-6">
             <!-- 인스타그램 -->
@@ -29,7 +26,7 @@ function renderFooter() {
 
             <!-- 네이버 블로그 -->
             <a href="https://blog.naver.com/pdongsoo" target="_blank" rel="noopener noreferrer" aria-label="블로그 바로가기" class="inline-flex items-center">
-                <img src="${basePath}naver_blog_svg.svg" 
+                <img src="${footerBaseURL}naver_blog_svg.svg"
                      alt="네이버 블로그 바로가기" 
                      class="w-7 h-7 grayscale hover:grayscale-0 transition-all duration-300"
                      onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
@@ -43,7 +40,7 @@ function renderFooter() {
 
         <!-- 2. 피드백 및 사이트 링크 -->
         <div class="flex flex-col md:flex-row justify-center items-center gap-2 md:gap-4 mb-3 text-sm text-gray-500">
-            <a href="${basePath}index.html" class="underline hover:text-gray-700 transition-colors">
+            <a href="${footerBaseURL}index.html" class="underline hover:text-gray-700 transition-colors">
                 pdongsoo의 바이브 코딩 자료실
             </a>
             <span class="hidden md:inline text-gray-300">|</span>
@@ -54,11 +51,11 @@ function renderFooter() {
 
         <!-- 3. About / Privacy / Contact 메뉴 링크 -->
         <div class="flex justify-center items-center gap-4 mb-4 text-xs text-gray-400">
-            <a href="${basePath}about.html" class="hover:text-gray-600 hover:underline transition-colors">About</a>
+            <a href="${footerBaseURL}about.html" class="hover:text-gray-600 hover:underline transition-colors">About</a>
             <span class="text-gray-200 text-[10px]">/</span>
-            <a href="${basePath}privacy.html" class="hover:text-gray-600 hover:underline transition-colors">Privacy</a>
+            <a href="${footerBaseURL}privacy.html" class="hover:text-gray-600 hover:underline transition-colors">Privacy</a>
             <span class="text-gray-200 text-[10px]">/</span>
-            <a href="${basePath}contact.html" class="hover:text-gray-600 hover:underline transition-colors">Contact</a>
+            <a href="${footerBaseURL}contact.html" class="hover:text-gray-600 hover:underline transition-colors">Contact</a>
         </div>
 
         <!-- 4. 저작권 문구 -->
