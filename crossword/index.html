@@ -33,6 +33,7 @@
             font-family: 'Do Hyeon', sans-serif;
         }
     </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
 </head>
 <body class="bg-gray-100 text-gray-800">
 
@@ -107,26 +108,12 @@
                 </a>
             </div>
         </main>
-
-        <!-- 공통 푸터가 삽입될 영역 -->
-        <footer id="footer-placeholder" class="text-center mt-8 mb-4"></footer>
     </div>
 
+    <div id="footer-placeholder"></div>
+    <script src="../footer.js"></script>
     <script>
-        // 상위 폴더의 공통 푸터를 불러오는 스크립트 (로또 추첨기와 동일 로직)
-        fetch('../footer.html')
-            .then(response => response.ok ? response.text() : '')
-            .then(data => {
-                const placeholder = document.getElementById('footer-placeholder');
-                if (placeholder) {
-                    placeholder.innerHTML = data;
-                    // 푸터 로드 후 아이콘 생성
-                    if (typeof lucide !== 'undefined') lucide.createIcons();
-                }
-            })
-            .catch(error => {
-                console.error('푸터 로딩 에러:', error);
-            });
+        if (typeof lucide !== 'undefined') lucide.createIcons();
     </script>
 
 </body>
