@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hobbyco.github.io/sitemap.xml
+
+# 2026-12-29 업데이트: 전체 경로의 크롤링을 허용하고 사이트맵 위치를 등록했습니다.
