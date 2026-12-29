@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- 검색 엔진 최적화(SEO) -->
-    <meta name="description" content="매일 새로운 가로세로 낱말 퀴즈(크로스 워드)를 풀어보세요! 90년대 가요, 영화, 드라마, 세계지리, 역사 등 다양한 주제의 퍼즐이 준비되어 있습니다.">
+    <meta name="description" content="최신 가로세로 낱말 퀴즈(크로스 워드)를 풀어보세요! 90년대 가요, 영화, 드라마, 세계지리, 역사 등 다양한 주제의 퍼즐이 준비되어 있습니다.">
     <title>가로세로 낱말 퀴즈</title>
+    <link rel="canonical" href="https://hobbyco.github.io/crossword/index.html">
     
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KFCTS5DZ6V"></script>
@@ -51,8 +52,8 @@
         <!-- 메인 콘텐츠 섹션 -->
         <main class="bg-white p-6 rounded-lg shadow-md text-center max-w-2xl mx-auto">
             <h2 class="text-2xl font-semibold mb-4">
-                <a href="cwp_list/cwp_250901.html" class="text-blue-600 hover:text-blue-800 underline">
-                    오늘의 퍼즐
+                <a id="latest" href="today.html" class="text-blue-600 hover:text-blue-800 underline">
+                    최신 퍼즐
                 </a>
             </h2>
 
@@ -61,7 +62,8 @@
 
             <!-- 더 풀어보기 섹션 -->
             <h3 class="text-xl font-semibold mb-4">더 풀어보기</h3>
-            <div class="mt-4 flex flex-col items-center space-y-4">
+            <!-- 신규 퍼즐은 puzzles.json 맨 앞에 등록합니다. 아래 링크는 목록 로딩 실패 시에도 사용할 수 있습니다. -->
+            <div id="puzzles" class="mt-4 flex flex-col items-center space-y-4">
                 <!-- 11회 퍼즐 링크 추가 -->
                 <a href="cwp_list/cwp_250901.html" class="inline-block w-64 text-center bg-lime-400 hover:bg-lime-500 text-white font-bold py-2 px-8 rounded-lg shadow-lg transition-all duration-200 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-lime-300 focus:ring-opacity-50">
                     11회 - 세계지리(7x7)
@@ -111,6 +113,7 @@
     </div>
 
     <div id="footer-placeholder"></div>
+    <script src="puzzles.js"></script>
     <script src="../footer.js"></script>
     <script>
         if (typeof lucide !== 'undefined') lucide.createIcons();
@@ -119,3 +122,4 @@
 </body>
 </html>
 <!-- 버전: v1.1.0 | 최종 수정 시간: 2026-02-21 06:34 KST -->
+<!-- 2026-12-29 업데이트: 최신 퍼즐과 회차 목록을 puzzles.json에 연결했습니다. -->
